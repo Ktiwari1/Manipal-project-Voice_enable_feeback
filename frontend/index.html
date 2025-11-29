@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming CD - Voice Feedback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: 'Poppins', sans-serif;
+      color: #f8fafc;
+    }
+    .recording-glow {
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+      70% { box-shadow: 0 0 0 14px rgba(239,68,68,0); }
+      100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="bg-gray-900 text-center py-5 shadow-lg">
+    <h1 class="text-3xl font-bold text-emerald-400">🎮 GameVerse</h1>
+    <p class="text-gray-300">Gaming CD feedback Page</p>
+  </header>
+
+  <main class="max-w-5xl mx-auto p-8 grid md:grid-cols-2 gap-8 items-start">
+    <!-- Product Image -->
+    <div class="bg-gray-800 p-5 rounded-2xl shadow-lg">
+      <img src="https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png" 
+           alt="GTA V Premium Edition"
+           class="rounded-xl shadow-lg mb-4">
+      <h2 class="text-2xl font-semibold text-emerald-400 mb-2">GTA V Premium Edition</h2>
+      <p class="text-gray-300 mb-3">
+        Experience the ultimate open-world adventure with GTA V — packed with action, 
+        missions, and stunning visuals. Enjoy freedom, chaos, and creativity in Los Santos!
+      </p>
+      <p class="text-yellow-400 font-bold text-xl">$39.99</p>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <div class="mb-4">
+  <label for="username" class="block text-gray-300 font-semibold mb-1">👤 Select User</label>
+  <select id="username" class="p-2 rounded-lg text-gray-900 w-full">
+    <option value="Karan">Karan</option>
+    <option value="Manipal">Manipal</option>
+  </select>
+</div>
+
+      <h3 class="text-xl font-semibold text-emerald-400 mb-3">🎤 Voice Feedback</h3>
+      <p class="text-gray-400 text-sm mb-4">Record your voice feedback for this game CD.</p>
+
+      <div class="mb-4">
+        <button id="startBtn" class="bg-green-500 text-white px-5 py-2 rounded-lg hover:bg-green-600">Start Recording</button>
+        <button id="stopBtn" class="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 ml-2" disabled>Stop</button>
+        <div id="status" class="mt-2 text-sm text-gray-300">Status: Idle</div>
+      </div>
+
+      <textarea id="transcript" rows="4"
+        placeholder="Your transcribed voice feedback will appear here..."
+        class="w-full p-3 rounded-lg text-gray-900 border-none focus:ring focus:ring-emerald-300"></textarea>
+
+      <button id="saveBtn" class="w-full bg-blue-600 text-white py-2 rounded-lg mt-3 hover:bg-blue-700">
+        💾 Submit Feedback
+      </button>
+
+      <hr class="my-5 border-gray-700" />
+
+      <h4 class="text-lg font-semibold mb-2 text-emerald-400">💬 Recent Feedback</h4>
+      <div id="feedbackList" class="space-y-2 text-gray-200 text-sm">
+        <p class="text-gray-400">No feedback yet...</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-gray-400 text-sm border-t border-gray-700 mt-10">
+    © 2025 GameVerse | Built with ❤️ for gamers
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
